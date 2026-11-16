@@ -4,6 +4,12 @@
 
 ## 🎯 What I'm Working On
 
+### 🎮 Featured Project: Command & Conquer: Generals — HTML5 Edition
+- **[cnc-generals-html5](https://github.com/mwbreur/cnc-generals-html5)** ([Play on GitHub Pages](https://mwbreur.github.io/cnc-generals-html5/)) — Browser-based 3D RTS inspired by *Command & Conquer: Generals / Zero Hour*, built with Three.js, Web Audio API, and PeerJS/WebRTC P2P multiplayer.
+  - **3 Playable Factions:** USA, China, and GLA with faction-specific units, buildings, superweapons, upgrades, and Generals' Promotions & Powers.
+  - **3D Engine & Assets:** Custom W3D model/animation pipeline, faction house-color tinting, official skirmish maps, terrain elevation, bridges, and fog-of-war radar minimap.
+  - **Skirmish AI & Combat:** A* + string-pulling pathfinding, multi-slot supply harvesting, garrisoned structures/fireports, and SAGE-style armor/damage mechanics.
+
 ### 🔍 Network Tools
 - **[network-scanner-ui](https://github.com/mwbreur/network-scanner-ui)** — Desktop network scanner built with Tauri + React + Rust
 - **[CyberTracker](https://github.com/mwbreur/CyberTracker)** — Host tracking application with MAC address monitoring
@@ -26,9 +32,9 @@
 ## 💻 Tech Stack
 
 **Backend:** Python, Rust (Tauri), Node.js  
-**Frontend:** React, TypeScript, Tailwind CSS, Three.js  
+**Frontend:** React, TypeScript, Tailwind CSS, Three.js, WebGL, Web Audio API, PeerJS (WebRTC)  
 **Infrastructure:** Docker, Nginx, Cloudflare Tunnels, TrueNAS
 
 ---
 
-*Last updated: October 2026*
+*Last updated: November 2026*
