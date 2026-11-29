@@ -4,6 +4,11 @@
 
 ## 🎯 What I'm Working On
 
+### ⚡ Featured Project: HomeLab Topology 3D
+- **[homelab-topology-3d](https://github.com/mwbreur/homelab-topology-3d)** ([Live 3D Map](https://portal.mwbreur.eu/unsloth/Homelab-Topology-3D/)) — Interactive cyber/glassmorphic 3D Homelab Network Topology built with Three.js, Vite, and a zero-dependency Node.js backend.
+  - **3D Spatial Map & Hardware Zones:** Visualize modems, routers, switches, host clusters, and self-hosted services with animated bi-directional traffic pulses and a 2D radar minimap.
+  - **Live Admin Editor & Uptime Kuma:** Built-in Topology Editor to add/edit infrastructure live, import/export `topology.json`, mount live service iframes on zoom (LOD), and display live Uptime Kuma health & latency sparklines.
+  - **Static or Docker Self-Hosted:** Works out of the box as a static bundle or via Docker Compose with persistent storage, a zero-CORS Kuma proxy, and a built-in LAN auto-discovery scanner.
 ### 🎮 Featured Project: Command & Conquer: Generals — HTML5 Edition
 - **[cnc-generals-html5](https://github.com/mwbreur/cnc-generals-html5)** ([Play on GitHub Pages](https://mwbreur.github.io/cnc-generals-html5/)) — Browser-based 3D RTS inspired by *Command & Conquer: Generals / Zero Hour*, built with Three.js, Web Audio API, and PeerJS/WebRTC P2P multiplayer.
   - **3 Playable Factions:** USA, China, and GLA with faction-specific units, buildings, superweapons, upgrades, and Generals' Promotions & Powers.
@@ -28,6 +33,7 @@
 |---------|-----|
 | Management Portal | https://portal.mwbreur.eu |
 | Mattermost | https://chat.mwbreur.eu |
+| 3D Network Topology | https://portal.mwbreur.eu/unsloth/Homelab-Topology-3D/ |
 
 ## 💻 Tech Stack
 
