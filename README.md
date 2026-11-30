@@ -5,7 +5,7 @@
 ## 🎯 What I'm Working On
 
 ### ⚡ Featured Project: HomeLab Topology 3D
-- **[homelab-topology-3d](https://github.com/mwbreur/homelab-topology-3d)** ([Live 3D Map](https://portal.mwbreur.eu/unsloth/Homelab-Topology-3D/)) — Interactive cyber/glassmorphic 3D Homelab Network Topology built with Three.js, Vite, and a zero-dependency Node.js backend.
+- **[homelab-topology-3d](https://github.com/mwbreur/homelab-topology-3d)** ([Live Demo on GitHub Pages](https://mwbreur.github.io/homelab-topology-3d/)) — Interactive cyber/glassmorphic 3D Homelab Network Topology built with Three.js, Vite, and a zero-dependency Node.js backend.
   - **3D Spatial Map & Hardware Zones:** Visualize modems, routers, switches, host clusters, and self-hosted services with animated bi-directional traffic pulses and a 2D radar minimap.
   - **Live Admin Editor & Uptime Kuma:** Built-in Topology Editor to add/edit infrastructure live, import/export `topology.json`, mount live service iframes on zoom (LOD), and display live Uptime Kuma health & latency sparklines.
   - **Static or Docker Self-Hosted:** Works out of the box as a static bundle or via Docker Compose with persistent storage, a zero-CORS Kuma proxy, and a built-in LAN auto-discovery scanner.
