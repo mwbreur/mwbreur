@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e1b4b,100:4c1d95&height=180&section=header&text=Michiel%20Breur&fontSize=46&fontColor=f8fafc&fontAlignY=38&desc=Homelab%20Architect%20%E2%80%A2%20Network%20Engineer%20%E2%80%A2%20Local%20AI%20%26%20Systems%20Developer&descSize=16&descAlignY=62&descColor=c4b5fd" width="100%" />
+<img src="assets/hero-banner.jpg" alt="Systems · Networks · Local AI" width="100%" />
 
 [![Portal](https://img.shields.io/badge/Portal-portal.mwbreur.eu-6366f1?style=for-the-badge&logo=cloudflare&logoColor=white)](https://portal.mwbreur.eu)
 [![3D Topology](https://img.shields.io/badge/Live_Demo-NetPrism_3D-0ea5e9?style=for-the-badge&logo=threedotjs&logoColor=white)](https://mwbreur.github.io/NetPrism/)
@@ -140,6 +140,6 @@
 | **Mattermost** | https://chat.mwbreur.eu |
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:4c1d95,50:1e1b4b,100:0f172a&height=90&section=footer" width="100%" />
+  <sub><i>Built &amp; self-hosted on local silicon — Systems · Networks · Local AI</i></sub>
 </div>
 
