@@ -2,7 +2,7 @@
 
 <img src="assets/hero-banner.jpg" alt="Systems · Networks · Local AI" width="100%" />
 
-[![Portal](https://img.shields.io/badge/Portal-portal.mwbreur.eu-6366f1?style=for-the-badge&logo=cloudflare&logoColor=white)](https://portal.mwbreur.eu)
+[![Portal](https://img.shields.io/badge/Portal-portal.mwbreur.eu-6366f1?style=for-the-badge&logo=cloudflare&logoColor=white)](https://mwbreur.github.io/NodeDeck/)
 [![3D Topology](https://img.shields.io/badge/Live_Demo-NetPrism_3D-0ea5e9?style=for-the-badge&logo=threedotjs&logoColor=white)](https://mwbreur.github.io/NetPrism/)
 [![Play RTS](https://img.shields.io/badge/Play_Live-C%26C_Generals_HTML5-10b981?style=for-the-badge&logo=webgl&logoColor=white)](https://mwbreur.github.io/cnc-generals-html5/)
 [![GitHub](https://img.shields.io/badge/GitHub-mwbreur-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mwbreur)
