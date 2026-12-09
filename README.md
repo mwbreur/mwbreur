@@ -61,7 +61,7 @@
 > **Self-hosted homelab control plane & dashboard** unifying local services, status cards, and quick administration.
 
 [![Repo](https://img.shields.io/badge/Source-NodeDeck-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/NodeDeck)
-[![Live](https://img.shields.io/badge/Live-portal.mwbreur.eu-6366f1?style=flat-square&logo=cloudflare&logoColor=white)](https://portal.mwbreur.eu)
+[![Live](https://img.shields.io/badge/Live-portal.mwbreur.eu-6366f1?style=flat-square&logo=cloudflare&logoColor=white)](https://mwbreur.github.io/NodeDeck/)
 
 ---
 
@@ -135,8 +135,8 @@
 
 | Service | Endpoint |
 |---|---|
-| **NodeDeck** | https://portal.mwbreur.eu |
-| **3D Network Topology** | https://portal.mwbreur.eu/unsloth/Homelab-Topology-3D/ |
+| **NodeDeck** | https://mwbreur.github.io/NodeDeck/ |
+| **3D Network Topology** | https://mwbreur.github.io/NetPrism/ |
 | **Mattermost** | https://chat.mwbreur.eu |
 
 <div align="center">
