@@ -50,10 +50,16 @@
 ---
 
 ### ⚔️ ValkyrieSSH
-> **Fast, cross-platform Rust SSH client & server manager** — Desktop GUI + terminal TUI with live metrics dashboard, tabbed terminals, SFTP file manager, port forwarding, one-click SSH keys, and snippets.
+> **Fast, cross-platform Rust + Tauri SSH client & server manager** — Desktop GUI + terminal TUI with live GPU/VRAM telemetry, split-pane terminals, dual-pane SFTP, encrypted vault & cloud sync, SOCKS5 tunnels, and zero telemetry.
 
 [![Repo](https://img.shields.io/badge/Source-ValkyrieSSH-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/ValkyrieSSH)
-![Rust](https://img.shields.io/badge/Rust-GUI_%2B_TUI-dea584?style=flat-square&logo=rust&logoColor=black)
+[![Release](https://img.shields.io/github/v/release/mwbreur/ValkyrieSSH?style=flat-square&label=Release&color=2ea44f)](https://github.com/mwbreur/ValkyrieSSH/releases/latest)
+[![Wiki](https://img.shields.io/badge/Wiki-Starting_Guide-6366f1?style=flat-square&logo=gitbook&logoColor=white)](https://github.com/mwbreur/ValkyrieSSH/wiki)
+![Rust](https://img.shields.io/badge/Rust-Tauri_GUI_%2B_TUI-dea584?style=flat-square&logo=rust&logoColor=black)
+
+- **Live Fleet Dashboard & Server Ops:** CPU/RAM/disk + live NVIDIA GPU/VRAM telemetry with custom per-host alert thresholds & `1h`/`24h`/`7d` charts, Docker/Podman container manager, systemd & journal viewer, tag filter chips, and multi-address failover.
+- **Split-Pane Terminals, SFTP & Tunnels:** WebGL-accelerated `1×1`–`2×2` split workspaces with `tmux` reconnect, OSC 52 clipboard, live streaming snippets with production safeguards, dual-pane SFTP with transfer queue & recursive SHA-256 sync, and local (`-L`) + dynamic `SOCKS5` (`-D`) forwarding.
+- **Zero-Telemetry Security & Portability:** Explicit SSH host-key verification, local AES-256-GCM credential vault, optional E2E-encrypted Cloud Sync (Local / WebDAV), OpenSSH certificates & 2FA, PuTTY `.ppk`/`.reg` import, Portable Mode, i18n (`EN` / `中文`), and an opt-in local AI troubleshooting assistant with secret redaction.
 
 ---
 
