@@ -57,8 +57,8 @@
 [![Wiki](https://img.shields.io/badge/Wiki-Starting_Guide-6366f1?style=flat-square&logo=gitbook&logoColor=white)](https://github.com/mwbreur/ValkyrieSSH/wiki)
 ![Rust](https://img.shields.io/badge/Rust-Tauri_GUI_%2B_TUI-dea584?style=flat-square&logo=rust&logoColor=black)
 
-- **Live Fleet Dashboard & Server Ops:** CPU/RAM/disk + live NVIDIA GPU/VRAM telemetry with custom per-host alert thresholds & `1h`/`24h`/`7d` charts, Docker/Podman container manager, systemd & journal viewer, tag filter chips, and multi-address failover.
-- **Split-Pane Terminals, SFTP & Tunnels:** WebGL-accelerated `1×1`–`2×2` split workspaces with `tmux` reconnect, OSC 52 clipboard, live streaming snippets with production safeguards, dual-pane SFTP with transfer queue & recursive SHA-256 sync, and local (`-L`) + dynamic `SOCKS5` (`-D`) forwarding.
+- **Live Fleet Dashboard & Server Ops:** CPU/RAM/disk + live NVIDIA GPU/VRAM telemetry with custom per-host alert thresholds & `1h`/`24h`/`7d` charts, Docker/Podman container manager, systemd & journal viewer, tag filter chips, and multi-address failover., host groups & favorites, maintenance-mode alert suppression, opt-in session restore, and CSV fleet-status export.
+- **Split-Pane Terminals, SFTP & Tunnels:** WebGL-accelerated `1×1`–`2×2` split workspaces with `tmux` reconnect, OSC 52 clipboard, live streaming snippets with production safeguardssaved font profiles & scrollback search, live streaming snippets with production safeguards, dual-pane SFTP with transfer queue & recursive SHA-256 syncdual-pane SFTP with transfer queue, resume-across-restart ledger, searchable history with throughput readouts & recursive SHA-256 sync, and local (`-L`) + dynamic `SOCKS5` (`-D`) forwarding.
 - **Zero-Telemetry Security & Portability:** Explicit SSH host-key verification, local AES-256-GCM credential vault, optional E2E-encrypted Cloud Sync (Local / WebDAV), OpenSSH certificates & 2FA, PuTTY `.ppk`/`.reg` import, Portable Mode, i18n (`EN` / `中文`), and an opt-in local AI troubleshooting assistant with secret redaction.
 
 ---
