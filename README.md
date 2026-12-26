@@ -12,19 +12,82 @@
 
 ---
 
+## 🧠 Open-Source AI & CUDA Contributions
+
+### ⚡ ITERFORM / Limbo
+> **From-scratch C++20/CUDA inference engine** for consumer GPUs — native quantized execution, 3-tier VRAM/RAM/disk expert caching, long-context serving, and verified speculative decoding. No external inference runtime.
+
+[![Upstream](https://img.shields.io/badge/Upstream-ITERFORM%2FLimbo-7c3aed?style=flat-square&logo=github)](https://github.com/ITERFORM/Limbo)
+[![Fork](https://img.shields.io/badge/Fork-mwbreur%2FLimbo-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/Limbo)
+![C++20](https://img.shields.io/badge/C%2B%2B20-CUDA_12%2F13-76b900?style=flat-square&logo=nvidia&logoColor=white)
+![Merged](https://img.shields.io/badge/Upstream_PRs-28_merged-2ea44f?style=flat-square&logo=github)
+
+#### Measured Results on My Systems (`qwen4exp`, 100K Q8 KV, `--kv-resident 16384`)
+
+| System | Hardware & Toolkit | Model & Tiering | Code Decode | Prose Decode | 31K Decode | 31K Prefill | Needle (31K) |
+|---|---|---|---:|---:|---:|---:|:---:|
+| **RTX 2080 8 GB** (`sm_75`) | i5-12400 (6c/12t) · CUDA 13.1 | `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS` (3,227 VRAM experts) | **62.5 tok/s** *(+11.7%)* | **44.4 tok/s** *(51.0 tuned)* | **30.5 tok/s** *(+23.7%)* | **1,156 tok/s** *(up from 631)* | **2/2 exact** |
+| **GTX 1080 8 GB** (`sm_61`) | Xeon E5-2690 v4 (14c/28t) · CUDA 12.4 | `Qwen4-35B-A3B-GSQ-RCO-IQ2_S` (2,791 VRAM / 7,449 RAM) | **44.1 tok/s** *(+22.7%)* | **30.8 tok/s** *(37.0 tuned)* | **25.0 tok/s** *(33.6 peak)* | **307.4 tok/s** *(+47.0%)* | **2/2 exact** |
+
+<details>
+<summary><b>Key kernel &amp; pipeline wins measured across both boxes</b></summary>
+
+- **Pascal `sm_61` MMA & Shared Memory (PR #42):** Forceinlined `emul_mma_s8/f16` + shared-addr `emul_ldsm_mat` + `BM=32` drove GTX 1080 `moe.gate_up` **2.48×**, `moe.down` **2.62×**, and 31K prefill `209.1 → 307.4 tok/s` (**+47%**).
+- **Turing `sm_70+` FP16 WMMA Tensor Cores (PR #50):** Unlocked Tensor Cores for BF16 & F32 prefill GEMMs (`moe.router` **2.67×**, `ple` **1.88×**), lifting clean RTX 2080 31K prefill `911.4 → 1,072.5 tok/s` (**+17.7%**).
+- **`MT=1` Dense & Window Fragment GEMMs (PR #52, #55, #56):** 8-warp dispatch cut `w5 dense` short latency `22.20 → 14.0 ms` (**1.59×–1.71×**) and pushed RTX 2080 31K prefill to **1,127–1,156 tok/s** and 31K decode to **30.54 tok/s** with scoped `FragScratch` `act_quant` caching.
+- **Fast `IQ1_S`–`IQ3_S` Expert GEMV Kernels (PR #35):** Raised fast-path coverage to **85–97.5%** gate/up and **100%** down across IQ layers; GTX 1080 `w5` `gpu_moe` dropped `53.7 → 15.4 ms` (**3.49× faster**).
+- **Host-Paged KV & Overlap (PR #33, #43):** `--kv-resident` frees ~0.9 GiB VRAM at 100K ctx for extra experts; persistent `HostKvStage` on `cstream` cut spilled 4K chunk stalls by **574–664 ms** (**+8.9–10.3%** 31K prefill).
+- **FP32 Norms & QSA Sparse Attention (PR #34, #44–#49, #53–#54, #59):** Converted FP64 reductions to FP32 (`rmsnorm_k` **1.90×**), fused `hc_gate_mix_inject_q8_k`, and sped up `score_k` (**6.0×** per-4K slope), `select_k` (**−17 ms/4K**), and `attn_part_k` (`kPart=256`).
+- **2 MiB Huge Pages for RAM Tier (PR #57):** Opt-in `LIMBO_Q4E_HUGEPAGE=1` cut Xeon E5-2690 v4 `w5 avg_stall` `11.74 → 9.19 ms` (**−21.7%**) and `avg_lane` `16.62 → 14.06 ms` (**−15.4%**).
+- **Inkling-2-Mini (`UD-IQ4_XS` + DSpark, PR #26):** Adaptive draft cap + 4-step cooldown gate — RTX 2080 **17.97 tok/s** code / **21.44 tok/s** regime switch; GTX 1080 **10.50 tok/s** code / **11.74 tok/s** regime switch.
+
+</details>
+
+- **Pre-Ampere GPU Support:** Pascal (`sm_61`) & Turing (`sm_75`), CUDA 12.4/13.x compatibility, Turing `Q6_K` `BM=64` shared-memory fallback, built-in `blk.40` MTP drafting (`qwen4exp`), and end-to-end `presence_penalty`.
+
+---
+
+### 🧵 ITERFORM / Ariadne
+> **Pure C++20 autonomous agent harness** built for real-world local inference, Mazemaker semantic memory, and TLS device gateways.
+
+[![Upstream](https://img.shields.io/badge/Upstream-ITERFORM%2FAriadne-7c3aed?style=flat-square&logo=github)](https://github.com/ITERFORM/Ariadne)
+[![Fork](https://img.shields.io/badge/Fork-mwbreur%2FAriadne-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/Ariadne)
+![C++20](https://img.shields.io/badge/C%2B%2B20-TUI_%2B_Agent-00599c?style=flat-square&logo=cplusplus&logoColor=white)
+![Merged](https://img.shields.io/badge/Upstream_PRs-3_merged-2ea44f?style=flat-square&logo=github)
+
+- **Engine-Agnostic Model & Context Sync:** Auto-reads active model, quant, and context limits from `/props` and `/v1/models` with live tape sync and delegate child tape-window adjustments *(merged upstream)*.
+- **Cross-Platform TUI Stability:** `wcwidth()` width handling, ECMA-48 BiDi mode, complex-script display guards for Windows SSH clients, and GCC 15 test fixes *(merged upstream)*.
+
+---
+
 ## 🚀 Personal Projects
 
-### 🎮 Command & Conquer: Generals — HTML5 Edition
-> **Browser-based 3D RTS** inspired by *C&C: Generals / Zero Hour* — built with Three.js, Web Audio API, and PeerJS/WebRTC P2P multiplayer.
+### ⚔️ ValkyrieSSH
+> **Fast, cross-platform Rust + Tauri SSH client & server manager** — Desktop GUI + terminal TUI with live GPU/VRAM telemetry, split-pane terminals, dual-pane SFTP, zero-knowledge cloud sync, SOCKS5 tunnels, and zero telemetry.
 
-[![Repo](https://img.shields.io/badge/Source-cnc--generals--html5-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/cnc-generals-html5)
-[![Live](https://img.shields.io/badge/Play_Now-GitHub_Pages-10b981?style=flat-square&logo=googlechrome&logoColor=white)](https://mwbreur.github.io/cnc-generals-html5/)
-![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?style=flat-square&logo=threedotjs)
-![WebRTC](https://img.shields.io/badge/PeerJS-WebRTC_P2P-333333?style=flat-square&logo=webrtc)
+[![Repo](https://img.shields.io/badge/Source-ValkyrieSSH-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/ValkyrieSSH)
+[![Release](https://img.shields.io/github/v/release/mwbreur/ValkyrieSSH?style=flat-square&label=Release&color=2ea44f)](https://github.com/mwbreur/ValkyrieSSH/releases/latest)
+[![Stars](https://img.shields.io/github/stars/mwbreur/ValkyrieSSH?style=flat-square&color=eab308)](https://github.com/mwbreur/ValkyrieSSH/stargazers)
+[![Wiki](https://img.shields.io/badge/Wiki-Starting_Guide-6366f1?style=flat-square&logo=gitbook&logoColor=white)](https://github.com/mwbreur/ValkyrieSSH/wiki)
+![Rust](https://img.shields.io/badge/Rust-Tauri_GUI_%2B_TUI-dea584?style=flat-square&logo=rust&logoColor=black)
 
-- **3 Playable Factions:** USA, China, and GLA with unique units, buildings, superweapons, upgrades, and Generals' Powers.
-- **Custom 3D Pipeline:** W3D model/animation loader, faction house-color tinting, official skirmish maps, terrain elevation, bridges, and fog-of-war radar.
-- **Skirmish AI & Performance:** Binary-heap A\* + string-pulling pathfinding, cached click-selection raycasts, idle trajectory skipping, faction audio warm-up, and extended skirmish tests.
+- **Live Fleet Dashboard & Server Ops:** CPU/RAM/disk + live NVIDIA GPU/VRAM telemetry with custom per-host alert thresholds & `1h`/`24h`/`7d` charts, Docker/Podman manager, systemd & journal viewer, host groups & favorites, maintenance-mode alert suppression, opt-in session restore, multi-address failover, and CSV fleet-status export.
+- **Split-Pane Terminals, SFTP & Tunnels:** WebGL-accelerated `1×1`–`2×2` split workspaces with `tmux` reconnect, minimum-columns auto-scaling & pinch-to-zoom, OSC 52 clipboard, saved font profiles & scrollback search, live streaming snippets with production safeguards, dual-pane SFTP with identity-bound resume ledger & recursive SHA-256 sync, and local (`-L`) + dynamic `SOCKS5` (`-D`) forwarding.
+- **Zero-Knowledge Sync, Security & Compliance:** Local AES-256-GCM credential vault, optional E2E-encrypted Cloud Sync (**Valkyrie Cloud** backend with in-app token & `ETag`/`If-Match` optimistic concurrency, WebDAV, or Local), explicit SSH host-key verification, OpenSSH certs & 2FA, PuTTY `.ppk`/`.reg` import, Apache-2.0 `NOTICE` with in-app Licenses & Notices + `cargo-deny` CI gate, Portable Mode, i18n (`EN` / `中文`), WinGet `2.9.8` manifest, and an opt-in local AI troubleshooting assistant with secret redaction.
+
+---
+
+### 🎛️ NodeDeck
+> **Self-hosted homelab control plane & dashboard** unifying local services, status cards, topology view, and built-in administration.
+
+[![Repo](https://img.shields.io/badge/Source-NodeDeck-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/NodeDeck)
+[![Release](https://img.shields.io/github/v/release/mwbreur/NodeDeck?style=flat-square&label=Release&color=2ea44f)](https://github.com/mwbreur/NodeDeck/releases/latest)
+[![Live](https://img.shields.io/badge/Live-portal.mwbreur.eu-6366f1?style=flat-square&logo=cloudflare&logoColor=white)](https://mwbreur.github.io/NodeDeck/)
+![Docker](https://img.shields.io/badge/Docker-Multi--Arch_GHCR-2496ed?style=flat-square&logo=docker&logoColor=white)
+
+- **5-Theme Design System:** Full token-map theme picker (*Aurora Glass*, *Neo-Brutalist Press*, *Phosphor Terminal*, *Editorial Paper*, and *Synthwave Neon*) swapping surfaces, accents, radii, and fonts — with persistent effects toggle (`localStorage`) and `prefers-reduced-motion` support.
+- **Modular & Hardened Backend (`v1.1.3`):** Per-namespace API routers (`server/routers/`), unified metrics/probe/capacity contracts, IP-pinned webhooks, CSP headers, admin-only proposal apply, and fail-closed checksummed backups with pre-restore snapshots.
+- **Release Gate:** Automated lint + Vitest + Playwright smoke + static assertions before publishing multi-arch images to GHCR.
 
 ---
 
@@ -37,9 +100,9 @@
 ![Three.js](https://img.shields.io/badge/Three.js-Vite-646cff?style=flat-square&logo=vite&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Self--Hosted-2496ed?style=flat-square&logo=docker&logoColor=white)
 
-- **3D Spatial Map & Hardware Zones:** Visualize modems, routers, switches, host clusters, and services with animated bi-directional traffic pulses, camera bookmarks, and 2D radar.
+- **3D Spatial Map & Hardware Zones:** Visualize modems, routers, switches, host clusters, and services with animated bi-directional traffic pulses, 3D status spotlight, camera bookmarks, popout card scaling, and 2D radar.
 - **Live Telemetry & Alerts:** Edit infrastructure live, import/export `topology.json`, mount live service iframes on zoom (LOD), stream Uptime Kuma sparklines, read-only SNMPv3 monitoring, and optional telemetry history/alerts.
-- **Hardened Self-Hosting:** Runs as a static bundle or via Docker Compose with SSRF-hardened Kuma/Glances proxies, bounded concurrency, LAN auto-discovery, and an approval-based AI setup assistant.
+- **Hardened Self-Hosting (`v2.1.0`):** Static bundle or Docker Compose with SSRF-hardened Kuma/Glances proxies, bounded concurrency, LAN auto-discovery, and an approval-based AI setup assistant.
 
 ---
 
@@ -51,101 +114,55 @@
 [![Demo](https://img.shields.io/badge/Browser_Demo-GitHub_Pages-f59e0b?style=flat-square&logo=googlechrome&logoColor=white)](https://mwbreur.github.io/network-scanner-ui/)
 ![Tauri](https://img.shields.io/badge/Tauri_2-Rust_%2B_React_19-24c8db?style=flat-square&logo=tauri&logoColor=white)
 
-- **Discovery & Intelligence:** IPv4 CIDR scanning, IPv6 neighbour-cache enriched discovery, opt-in SNMP inventory, service banners, MAC/OUI resolution, TLS certificate inspection, and reverse DNS.
-- **Admin Inventory & Monitoring:** Filterable device table, layer-3 topology view, immutable scan snapshots, appearance timelines, alert rules/channels, and diff reports.
+- **Discovery & Intelligence:** IPv4 CIDR scanning, IPv6 neighbour-cache enriched discovery, opt-in SNMP inventory, service banners, MAC/OUI resolution, TLS certificate inspection, passive fingerprinting, and reverse DNS.
+- **Admin Inventory & Monitoring (`v0.1.7`):** Admin-grade device table, layer-3 subnet topology view, immutable scan snapshots, appearance timelines, alert rules/channels, and diff reports.
 - **Automation & Reports:** Advanced scan profiles, configurable recurring schedules, and CSV, JSON, and self-contained HTML exports (plus a simulated browser demo).
 
 ---
 
-### 🛰️ CyberTracker
-> **Network host tracker** with real-time MAC address monitoring, device fingerprinting, and IP change detection.
+### 🎮 Command & Conquer: Generals — HTML5 Edition
+> **Browser-based 3D RTS** inspired by *C&C: Generals / Zero Hour* — built with Three.js, Web Audio API, and PeerJS/WebRTC P2P multiplayer.
 
-[![Repo](https://img.shields.io/badge/Source-CyberTracker-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/CyberTracker)
-![Python](https://img.shields.io/badge/Python-Networking-3776ab?style=flat-square&logo=python&logoColor=white)
+[![Repo](https://img.shields.io/badge/Source-cnc--generals--html5-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/cnc-generals-html5)
+[![Live](https://img.shields.io/badge/Play_Now-GitHub_Pages-10b981?style=flat-square&logo=googlechrome&logoColor=white)](https://mwbreur.github.io/cnc-generals-html5/)
+[![Stars](https://img.shields.io/github/stars/mwbreur/cnc-generals-html5?style=flat-square&color=eab308)](https://github.com/mwbreur/cnc-generals-html5/stargazers)
+![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?style=flat-square&logo=threedotjs)
+![WebRTC](https://img.shields.io/badge/PeerJS-WebRTC_P2P-333333?style=flat-square&logo=webrtc)
 
----
-
-### ⚔️ ValkyrieSSH
-> **Fast, cross-platform Rust + Tauri SSH client & server manager** — Desktop GUI + terminal TUI with live GPU/VRAM telemetry, split-pane terminals, dual-pane SFTP, zero-knowledge cloud sync, SOCKS5 tunnels, and zero telemetry.
-
-[![Repo](https://img.shields.io/badge/Source-ValkyrieSSH-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/ValkyrieSSH)
-[![Release](https://img.shields.io/github/v/release/mwbreur/ValkyrieSSH?style=flat-square&label=Release&color=2ea44f)](https://github.com/mwbreur/ValkyrieSSH/releases/latest)
-[![Wiki](https://img.shields.io/badge/Wiki-Starting_Guide-6366f1?style=flat-square&logo=gitbook&logoColor=white)](https://github.com/mwbreur/ValkyrieSSH/wiki)
-![Rust](https://img.shields.io/badge/Rust-Tauri_GUI_%2B_TUI-dea584?style=flat-square&logo=rust&logoColor=black)
-
-- **Live Fleet Dashboard & Server Ops:** CPU/RAM/disk + live NVIDIA GPU/VRAM telemetry with custom per-host alert thresholds & `1h`/`24h`/`7d` charts, Docker/Podman manager, systemd & journal viewer, host groups & favorites, maintenance-mode alert suppression, opt-in session restore, multi-address failover, and CSV fleet-status export.
-- **Split-Pane Terminals, SFTP & Tunnels:** WebGL-accelerated `1×1`–`2×2` split workspaces with `tmux` reconnect, minimum-columns auto-scaling & pinch-to-zoom, OSC 52 clipboard, saved font profiles & scrollback search, live streaming snippets with production safeguards, dual-pane SFTP with identity-bound resume ledger & recursive SHA-256 sync, and local (`-L`) + dynamic `SOCKS5` (`-D`) forwarding.
-- **Zero-Knowledge Sync, Security & Compliance:** Local AES-256-GCM credential vault, optional E2E-encrypted Cloud Sync (**Valkyrie Cloud** backend with in-app token & optimistic concurrency, WebDAV, or Local), explicit SSH host-key verification, OpenSSH certs & 2FA, PuTTY `.ppk`/`.reg` import, Apache-2.0 `NOTICE` with in-app Licenses & Notices + `cargo-deny` CI gate, Portable Mode, i18n (`EN` / `中文`), WinGet manifest, and an opt-in local AI troubleshooting assistant with secret redaction.
+- **3 Playable Factions:** USA, China, and GLA with unique units, buildings, superweapons, upgrades, and Generals' Powers.
+- **Custom 3D Pipeline:** W3D model/animation loader, faction house-color tinting, official skirmish maps, terrain elevation, bridges, and fog-of-war radar.
+- **Skirmish AI & Performance:** Binary-heap A\* + string-pulling pathfinding, cached click-selection raycasts, idle trajectory skipping, faction audio warm-up/priority, and extended skirmish tests.
 
 ---
 
-### 🎛️ NodeDeck
-> **Self-hosted homelab control plane & dashboard** unifying local services, status cards, topology view, and built-in administration.
+### 🧱 BlockCraft & 🛰️ CyberTracker
 
-[![Repo](https://img.shields.io/badge/Source-NodeDeck-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/NodeDeck)
-[![Release](https://img.shields.io/github/v/release/mwbreur/NodeDeck?style=flat-square&label=Release&color=2ea44f)](https://github.com/mwbreur/NodeDeck/releases/latest)
-[![Live](https://img.shields.io/badge/Live-portal.mwbreur.eu-6366f1?style=flat-square&logo=cloudflare&logoColor=white)](https://mwbreur.github.io/NodeDeck/)
-
-- **5-Theme Design System:** Full token-map theme picker (*Aurora Glass*, *Neo-Brutalist Press*, *Phosphor Terminal*, *Editorial Paper*, and *Synthwave Neon*) with persistent effects toggle and `prefers-reduced-motion` support.
-- **Modular & Hardened Backend (`v1.1.3`):** Per-namespace API routers, unified metrics/probe/capacity contracts, IP-pinned webhooks, CSP headers, admin-only proposal apply, and fail-closed checksummed backups with pre-restore snapshots.
+| Project | Stack | Highlights |
+|---|---|---|
+| [**BlockCraft**](https://github.com/mwbreur/blockcraft) | Three.js · Web Workers | Infinite procedural 3D voxel sandbox with resilient worker-pool chunk failure recovery & test harness. |
+| [**CyberTracker**](https://github.com/mwbreur/CyberTracker) | Python · Networking | Network host tracker with MAC address monitoring, device fingerprinting, IP change detection, and subnet filtering. |
 
 ---
 
-### 🧱 BlockCraft
-> **Infinite Voxel Sandbox** — Minecraft-inspired procedural 3D world engine built in Three.js with resilient worker-pool chunk recovery.
-
-[![Repo](https://img.shields.io/badge/Source-blockcraft-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/blockcraft)
-![Three.js](https://img.shields.io/badge/Three.js-Voxel_Engine-000000?style=flat-square&logo=threedotjs)
-
----
-
-## ⚙️ Systems & Forks
+## ⚙️ Systems & Tooling Forks
 
 ### 🛡️ Apsis
 > **Policy-aware GitHub PR pre-review engine & read-only desktop console** combining deterministic checks, linting, optional LLM review, and a Tauri 2 + SvelteKit UI.
 
 [![Repo](https://img.shields.io/badge/Source-apsis-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/apsis)
 [![Release](https://img.shields.io/github/v/release/mwbreur/apsis?style=flat-square&label=Release&color=2ea44f)](https://github.com/mwbreur/apsis/releases/latest)
+![MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-GitHub_Action-3776ab?style=flat-square&logo=python&logoColor=white)
 ![Tauri](https://img.shields.io/badge/Tauri_2-SvelteKit-ff3e00?style=flat-square&logo=svelte&logoColor=white)
 
-- **Read-Only Desktop Console (`v0.0.14`):** Cursor-paginated PR browsing, pure saved views & lifecycle filters, dry-run `review`/`sweep` runner with curated engine-args presets, RBAC-gated exports, and fail-closed host profiles.
-- **Automated Pre-Review Engine:** Separates untrusted analysis from privileged feedback workflows with pinned policies and per-scan LLM budgets.
+- **Read-Only Desktop Console (`v0.0.14`):** Cursor-paginated PR browsing, pure saved views & lifecycle filters, dry-run `review`/`sweep` runner with curated engine-args dropdown, RBAC-gated exports, pinned policy imports, and fail-closed GitHub Enterprise host profiles.
+- **Automated Pre-Review Engine:** Separates untrusted analysis from privileged feedback workflows with per-scan LLM budgets and provider health fallback.
 
----
-
-### 🦀 Mercury — Hermes Rust Rewrite
-> **Rust systems rewrite** of the Hermes/Mercury agent platform.
-
-[![Repo](https://img.shields.io/badge/Source-mercury--hermes--rust--rewrite-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/mercury-hermes-rust-rewrite)
-![Rust](https://img.shields.io/badge/Rust-Systems-dea584?style=flat-square&logo=rust&logoColor=black)
-
----
-
-## 🧠 Open-Source AI & CUDA Contributions
-
-### ⚡ ITERFORM / Limbo
-> **From-scratch C++20/CUDA inference engine** for consumer GPUs — native quantized execution, 3-tier VRAM/RAM/disk expert caching, long-context serving, and verified speculative decoding.
-
-[![Upstream](https://img.shields.io/badge/Upstream-ITERFORM%2FLimbo-7c3aed?style=flat-square&logo=github)](https://github.com/ITERFORM/Limbo)
-[![Fork](https://img.shields.io/badge/Fork-mwbreur%2FLimbo-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/Limbo)
-![C++20](https://img.shields.io/badge/C%2B%2B20-CUDA-76b900?style=flat-square&logo=nvidia&logoColor=white)
-
-- **Pre-Ampere & Tensor Core Acceleration:** Pascal (`sm_61`) & Turing (`sm_75`) support, forceinlined `emul_mma_s8/f16` + shared-addr `emul_ldsm_mat` (`+47%` 31K prefill on `sm_61`), FP16 WMMA Tensor Core paths for BF16/F32 GEMMs on `sm_70+` (`+17.7%` 31K prefill), and `MT=1` dense fragment GEMMs.
-- **Memory, KV & Prefill Pipelines:** Host-paged Q8 KV tier (`--kv-resident`) for `qwen4exp`, persistent `HostKvStage` overlapped H2D copy (`+10.3%` 31K prefill), opt-in 2 MiB huge pages (`LIMBO_Q4E_HUGEPAGE=1`), scoped `FragScratch` `act_quant` caching, and FP32 RMSNorm/GDN/PLE reductions (`1.9×` faster `rmsnorm_k`).
-- **Quantization, QSA & Speculative Decoding:** Fast `IQ1_S`–`IQ3_S` expert GEMV kernels, fragment `moe_kernel` for `IQ3_XXS`, fused `hc_gate_mix_rows`/`hc_inject_q8_k`, QSA `score_k`/`select_k`/`attn_part_k` optimizations, built-in `blk.40` MTP drafting, and end-to-end `presence_penalty` support *(25+ PRs merged upstream)*.
-
----
-
-### 🧵 ITERFORM / Ariadne
-> **Pure C++20 autonomous agent harness** built for real-world local inference, Mazemaker semantic memory, and TLS device gateways.
-
-[![Upstream](https://img.shields.io/badge/Upstream-ITERFORM%2FAriadne-7c3aed?style=flat-square&logo=github)](https://github.com/ITERFORM/Ariadne)
-[![Fork](https://img.shields.io/badge/Fork-mwbreur%2FAriadne-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/Ariadne)
-![C++20](https://img.shields.io/badge/C%2B%2B20-TUI_%2B_Agent-00599c?style=flat-square&logo=cplusplus&logoColor=white)
-
-- **Engine-Agnostic Model & Context Sync:** Automatically reads active model, quant, and context limits from `/props` and `/v1/models` with live tape sync and delegate child tape-window adjustments *(merged upstream)*.
-- **Cross-Platform TUI Stability:** `wcwidth()` width handling, ECMA-48 BiDi mode, complex-script display guards for Windows SSH clients, and GCC 15 test fixes *(merged upstream)*.
+| Fork / Repo | Stack | Purpose |
+|---|---|---|
+| [**mercury-hermes-rust-rewrite**](https://github.com/mwbreur/mercury-hermes-rust-rewrite) | Rust | Systems rewrite of the Hermes/Mercury agent platform. |
+| [**JackrabbitDLM**](https://github.com/mwbreur/JackrabbitDLM) | Python | Zero-dependency distributed lock manager & Blind Vault state coordinator. |
+| [**unsloth-benchmark-prompts**](https://github.com/mwbreur/unsloth-benchmark-prompts) | Markdown | Curated LLM benchmark prompts for 3D graphics, physics, and modular web apps. |
 
 ---
 
