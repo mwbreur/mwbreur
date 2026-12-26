@@ -39,23 +39,35 @@
 ![C++20](https://img.shields.io/badge/C%2B%2B20-CUDA_12%2F13-76b900?style=flat-square&logo=nvidia&logoColor=white)
 ![Merged](https://img.shields.io/badge/Upstream_PRs-28_merged-2ea44f?style=flat-square&logo=github)
 
-#### Measured Results on My Systems (`qwen4exp`, 100K Q8 KV, `--kv-resident 16384`)
+#### Latest Measured Results on My Systems (`qwen4exp`, 100K Q8 KV, `--kv-resident 16384` · `main` `f81e8d7` + PR `#62`)
 
-| System | Hardware & Toolkit | Model & Tiering | Code Decode | Prose Decode | 31K Decode | 31K Prefill | Needle (31K) |
+| System | Hardware & Toolkit | Model & Tiering | Code Decode | Prose Decode | 31K Decode | 31K Prefill | Needle |
 |---|---|---|---:|---:|---:|---:|:---:|
-| **RTX 2080 8 GB** (`sm_75`) | i5-12400 (6c/12t) · CUDA 13.1 | `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS` (3,227 VRAM experts) | **62.5 tok/s** *(+11.7%)* | **44.4 tok/s** *(51.0 tuned)* | **30.5 tok/s** *(+23.7%)* | **1,156 tok/s** *(up from 631)* | **2/2 exact** |
-| **GTX 1080 8 GB** (`sm_61`) | Xeon E5-2690 v4 (14c/28t) · CUDA 12.4 | `Qwen4-35B-A3B-GSQ-RCO-IQ2_S` (2,791 VRAM / 7,449 RAM) | **44.1 tok/s** *(+22.7%)* | **30.8 tok/s** *(37.0 tuned)* | **25.0 tok/s** *(33.6 peak)* | **307.4 tok/s** *(+47.0%)* | **2/2 exact** |
+| **RTX 2080 8 GB** (`sm_75`) | i5-12400 (6c/12t) · PCIe Gen 3 x16 · CUDA 13.1 | `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS` (3,227 VRAM exp) | **75.2 tok/s** *(up from 53.5)* | **57.2–59.2 tok/s** *(up from 38.2)* | **50.2–51.0 tok/s** *(~2.0×)* | **1,347 tok/s** *(up from 911)* | **2/2 exact** |
+| **GTX 1080 8 GB** (`sm_61`) | Xeon E5-2690 v4 (14c/28t) · CUDA 12.4 | `Qwen4-35B-A3B-GSQ-RCO-IQ2_S` (2,791 VRAM / 7,449 RAM) | **41.6–47.0 tok/s** *(up from 23.9)* | **33.0–37.0 tok/s** *(up from 20.9)* | **30.8–33.9 tok/s** *(+45%)* | **324 tok/s** *(up from 209)* | **2/2 exact** |
+
+#### Apples-to-Apples 4-Engine Benchmark (RTX 2080 8 GB · `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS`, `100K` ctx)
+
+| Engine | Version | VRAM | Prefill (`6K`) | Code | Prose | Needle `6K` (`tg`) |
+|---|---|---:|---:|---:|---:|---:|
+| **Strata** | `0.2.44` (ctl `0.1.96`, `r200`) | `7,592 MiB` | **1,932.4 t/s** | **106.3** | **110.7** | **103.3** ✅ |
+| **Limbo** | `main` `f81e8d7` + `#62` (`limbo-fast`) | `7,528 MiB` | **1,359.8 t/s** *(2.05× llama.cpp)* | **60.4** | **67.0** | **63.7** ✅ |
+| **`unsloth-llama.cpp`** | `b13656` (`-ncmoe 28 -t 8`) | `7,668 MiB` | `669.3 t/s` | `38.7` | `38.8` | `38.7` ✅ |
+| **Stock `llama.cpp`** | `b13718` (`-ncmoe 28 -t 8`, CUDA 12.8) | `7,682 MiB` | `662.4 t/s` | `36.4` | `36.7` | `35.8` ✅ |
 
 <details>
-<summary><b>Key kernel &amp; pipeline wins measured across both boxes</b></summary>
+<summary><b>Key kernel &amp; pipeline wins measured across both boxes (Dec 2026)</b></summary>
 
-- **Pascal `sm_61` MMA & Shared Memory (PR #42):** Forceinlined `emul_mma_s8/f16` + shared-addr `emul_ldsm_mat` + `BM=32` drove GTX 1080 `moe.gate_up` **2.48×**, `moe.down` **2.62×**, and 31K prefill `209.1 → 307.4 tok/s` (**+47%**).
+- **Long-Context OOM Fix (PR #62, open & CI green):** Pre-checks free VRAM + clears sticky CUDA error in `hstage.ensure()`; verified **`18K–75K` 6/6 OK** on RTX 2080 (`7,722 / 8,192 MiB`, zero errors).
+- **Split `gemm.cu` Compile Speedup (PR #63, open & CI green):** Splits `gemm.cu` (`42 MB` `.o` `sm_75` / `122 MB` `sm_61`) into 3 parallel TUs — CI CUDA compile dropped **`11m59s → 8m04s` (−33%)**.
+- **Pascal `sm_61` MMA & Shared Memory (PR #42):** Forceinlined `emul_mma_s8/f16` + shared-addr `emul_ldsm_mat` + `BM=32` drove GTX 1080 `moe.gate_up` **2.48×**, `moe.down` **2.62×**, and 31K prefill `209.1 → 307.4 tok/s` (**+47%**; **324 tok/s** with Phase 2 tuning).
 - **Turing `sm_70+` FP16 WMMA Tensor Cores (PR #50):** Unlocked Tensor Cores for BF16 & F32 prefill GEMMs (`moe.router` **2.67×**, `ple` **1.88×**), lifting clean RTX 2080 31K prefill `911.4 → 1,072.5 tok/s` (**+17.7%**).
-- **`MT=1` Dense & Window Fragment GEMMs (PR #52, #55, #56):** 8-warp dispatch cut `w5 dense` short latency `22.20 → 14.0 ms` (**1.59×–1.71×**) and pushed RTX 2080 31K prefill to **1,127–1,156 tok/s** and 31K decode to **30.54 tok/s** with scoped `FragScratch` `act_quant` caching.
-- **Fast `IQ1_S`–`IQ3_S` Expert GEMV Kernels (PR #35):** Raised fast-path coverage to **85–97.5%** gate/up and **100%** down across IQ layers; GTX 1080 `w5` `gpu_moe` dropped `53.7 → 15.4 ms` (**3.49× faster**).
+- **`MT=1` Dense & Window Fragment GEMMs (PR #52, #55, #56):** 8-warp dispatch cut `w5 dense` short latency `22.20 → 14.0 ms` (**1.59×–1.71×**) and lifted RTX 2080 31K prefill to **1,156 tok/s** (and **1,347 tok/s** with PCIe Gen 3 + `PCIE_SHARE=0.70` + `PF=2`).
+- **Fast `IQ1_S`–`IQ3_S` Expert GEMV Kernels (PR #35):** Raised fast-path coverage to **100%** of IQ down & **85–97.5%** gate/up layers; GTX 1080 `w5` `gpu_moe` plunged `53.7 → 12.3–15.4 ms` (**3.49×–4.37× faster**).
 - **Host-Paged KV & Overlap (PR #33, #43):** `--kv-resident` frees ~0.9 GiB VRAM at 100K ctx for extra experts; persistent `HostKvStage` on `cstream` cut spilled 4K chunk stalls by **574–664 ms** (**+8.9–10.3%** 31K prefill).
-- **FP32 Norms & QSA Sparse Attention (PR #34, #44–#49, #53–#54, #59):** Converted FP64 reductions to FP32 (`rmsnorm_k` **1.90×**), fused `hc_gate_mix_inject_q8_k`, and sped up `score_k` (**6.0×** per-4K slope), `select_k` (**−17 ms/4K**), and `attn_part_k` (`kPart=256`).
+- **FP32 Norms & QSA Sparse Attention (PR #34, #44–#49, #53–#54, #59):** Converted FP64 reductions to FP32 (`rmsnorm_k` **1.90×**), fused `hc_gate_mix_inject_q8_k`, and sped up `score_k` (**6.0×** per-4K slope), `select_k` (**−17 ms/4K**), and `attn_part_k` (`kPart=256`, **`−110 ms` `sparse`/33K**).
 - **2 MiB Huge Pages for RAM Tier (PR #57):** Opt-in `LIMBO_Q4E_HUGEPAGE=1` cut Xeon E5-2690 v4 `w5 avg_stall` `11.74 → 9.19 ms` (**−21.7%**) and `avg_lane` `16.62 → 14.06 ms` (**−15.4%**).
+- **Inception Agent Suite (3-seed):** **`3/3 ESCAPED` (`5.00/5` fragments)** on both RTX 2080 (**59.7 tg / 879.8 pp**) and GTX 1080 (**40.0 tg / 187.8 pp**).
 - **Inkling-2-Mini (`UD-IQ4_XS` + DSpark, PR #26):** Adaptive draft cap + 4-step cooldown gate — RTX 2080 **17.97 tok/s** code / **21.44 tok/s** regime switch; GTX 1080 **10.50 tok/s** code / **11.74 tok/s** regime switch.
 
 </details>
