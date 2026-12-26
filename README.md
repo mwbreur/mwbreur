@@ -12,6 +12,23 @@
 
 ---
 
+## 🚀 Featured Project
+
+### ⚔️ ValkyrieSSH
+> **Fast, cross-platform Rust + Tauri SSH client & server manager** — Desktop GUI + terminal TUI with live GPU/VRAM telemetry, split-pane terminals, dual-pane SFTP, zero-knowledge cloud sync, SOCKS5 tunnels, and zero telemetry.
+
+[![Repo](https://img.shields.io/badge/Source-ValkyrieSSH-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/ValkyrieSSH)
+[![Release](https://img.shields.io/github/v/release/mwbreur/ValkyrieSSH?style=flat-square&label=Release&color=2ea44f)](https://github.com/mwbreur/ValkyrieSSH/releases/latest)
+[![Stars](https://img.shields.io/github/stars/mwbreur/ValkyrieSSH?style=flat-square&color=eab308)](https://github.com/mwbreur/ValkyrieSSH/stargazers)
+[![Wiki](https://img.shields.io/badge/Wiki-Starting_Guide-6366f1?style=flat-square&logo=gitbook&logoColor=white)](https://github.com/mwbreur/ValkyrieSSH/wiki)
+![Rust](https://img.shields.io/badge/Rust-Tauri_GUI_%2B_TUI-dea584?style=flat-square&logo=rust&logoColor=black)
+
+- **Live Fleet Dashboard & Server Ops:** CPU/RAM/disk + live NVIDIA GPU/VRAM telemetry with custom per-host alert thresholds & `1h`/`24h`/`7d` charts, Docker/Podman manager, systemd & journal viewer, host groups & favorites, maintenance-mode alert suppression, opt-in session restore, multi-address failover, and CSV fleet-status export.
+- **Split-Pane Terminals, SFTP & Tunnels:** WebGL-accelerated `1×1`–`2×2` split workspaces with `tmux` reconnect, minimum-columns auto-scaling & pinch-to-zoom, OSC 52 clipboard, saved font profiles & scrollback search, live streaming snippets with production safeguards, dual-pane SFTP with identity-bound resume ledger & recursive SHA-256 sync, and local (`-L`) + dynamic `SOCKS5` (`-D`) forwarding.
+- **Zero-Knowledge Sync, Security & Compliance:** Local AES-256-GCM credential vault, optional E2E-encrypted Cloud Sync (**Valkyrie Cloud** backend with in-app token & `ETag`/`If-Match` optimistic concurrency, WebDAV, or Local), explicit SSH host-key verification, OpenSSH certs & 2FA, PuTTY `.ppk`/`.reg` import, Apache-2.0 `NOTICE` with in-app Licenses & Notices + `cargo-deny` CI gate, Portable Mode, i18n (`EN` / `中文`), WinGet `2.9.8` manifest, and an opt-in local AI troubleshooting assistant with secret redaction.
+
+---
+
 ## 🧠 Open-Source AI & CUDA Contributions
 
 ### ⚡ ITERFORM / Limbo
@@ -61,21 +78,6 @@
 ---
 
 ## 🚀 Personal Projects
-
-### ⚔️ ValkyrieSSH
-> **Fast, cross-platform Rust + Tauri SSH client & server manager** — Desktop GUI + terminal TUI with live GPU/VRAM telemetry, split-pane terminals, dual-pane SFTP, zero-knowledge cloud sync, SOCKS5 tunnels, and zero telemetry.
-
-[![Repo](https://img.shields.io/badge/Source-ValkyrieSSH-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/ValkyrieSSH)
-[![Release](https://img.shields.io/github/v/release/mwbreur/ValkyrieSSH?style=flat-square&label=Release&color=2ea44f)](https://github.com/mwbreur/ValkyrieSSH/releases/latest)
-[![Stars](https://img.shields.io/github/stars/mwbreur/ValkyrieSSH?style=flat-square&color=eab308)](https://github.com/mwbreur/ValkyrieSSH/stargazers)
-[![Wiki](https://img.shields.io/badge/Wiki-Starting_Guide-6366f1?style=flat-square&logo=gitbook&logoColor=white)](https://github.com/mwbreur/ValkyrieSSH/wiki)
-![Rust](https://img.shields.io/badge/Rust-Tauri_GUI_%2B_TUI-dea584?style=flat-square&logo=rust&logoColor=black)
-
-- **Live Fleet Dashboard & Server Ops:** CPU/RAM/disk + live NVIDIA GPU/VRAM telemetry with custom per-host alert thresholds & `1h`/`24h`/`7d` charts, Docker/Podman manager, systemd & journal viewer, host groups & favorites, maintenance-mode alert suppression, opt-in session restore, multi-address failover, and CSV fleet-status export.
-- **Split-Pane Terminals, SFTP & Tunnels:** WebGL-accelerated `1×1`–`2×2` split workspaces with `tmux` reconnect, minimum-columns auto-scaling & pinch-to-zoom, OSC 52 clipboard, saved font profiles & scrollback search, live streaming snippets with production safeguards, dual-pane SFTP with identity-bound resume ledger & recursive SHA-256 sync, and local (`-L`) + dynamic `SOCKS5` (`-D`) forwarding.
-- **Zero-Knowledge Sync, Security & Compliance:** Local AES-256-GCM credential vault, optional E2E-encrypted Cloud Sync (**Valkyrie Cloud** backend with in-app token & `ETag`/`If-Match` optimistic concurrency, WebDAV, or Local), explicit SSH host-key verification, OpenSSH certs & 2FA, PuTTY `.ppk`/`.reg` import, Apache-2.0 `NOTICE` with in-app Licenses & Notices + `cargo-deny` CI gate, Portable Mode, i18n (`EN` / `中文`), WinGet `2.9.8` manifest, and an opt-in local AI troubleshooting assistant with secret redaction.
-
----
 
 ### 🎛️ NodeDeck
 > **Self-hosted homelab control plane & dashboard** unifying local services, status cards, topology view, and built-in administration.
