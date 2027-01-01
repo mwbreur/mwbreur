@@ -156,6 +156,14 @@
 | [**BlockCraft**](https://github.com/mwbreur/blockcraft) | Three.js · Web Workers | Infinite procedural 3D voxel sandbox with resilient worker-pool chunk failure recovery & test harness. |
 | [**CyberTracker**](https://github.com/mwbreur/CyberTracker) | Python · Networking | Network host tracker with MAC address monitoring, device fingerprinting, IP change detection, and subnet filtering. |
 
+#### Also active (Dec 2026)
+
+| Project | Stack | Highlights |
+|---|---|---|
+| [**Realtime Atlas**](https://github.com/mwbreur/realtime-atlas) | Node.js · HTML | Live inference telemetry bridge + interactive Qwen4 weight-tensor explorer for Strata, patched Limbo, and llama.cpp-family engines (zero-dependency Node). |
+| [**basestack**](https://github.com/mwbreur/basestack) | Next.js 15 · TypeScript · SQLite | Self-hosted motorcycle dealership & workshop suite with WebAuthn passkeys, scheduling, and immutable .nl invoicing. |
+| [**ariadne-rust-rewrite**](https://github.com/mwbreur/ariadne-rust-rewrite) | Rust | Rust rewrite of the Ariadne agent harness (see ITERFORM / Ariadne above). |
+
 ---
 
 ## ⚙️ Systems & Tooling Forks
