@@ -101,6 +101,20 @@ Come up with something, start, test, test again, edit/change, and make it as I w
 - **Engine-Agnostic Model & Context Sync:** Auto-reads active model, quant, and context limits from `/props` and `/v1/models` with live tape sync and delegate child tape-window adjustments *(merged upstream)*.
 - **Cross-Platform TUI Stability:** `wcwidth()` width handling, ECMA-48 BiDi mode, complex-script display guards for Windows SSH clients, and GCC 15 test fixes *(merged upstream)*.
 
+
+### 🦀 Ariadne — Rust Rewrite
+> **Native Rust implementation of the Ariadne agent harness** — a standalone host-side agent runtime designed to work with the existing Ariadne ecosystem rather than replacing its supporting services.
+
+[![Source](https://img.shields.io/badge/Source-ariadne--rust--rewrite-1e293b?style=flat-square&logo=github)](https://github.com/mwbreur/ariadne-rust-rewrite)
+[![Releases](https://img.shields.io/github/v/release/mwbreur/ariadne-rust-rewrite?style=flat-square&label=Release&color=2ea44f)](https://github.com/mwbreur/ariadne-rust-rewrite/releases/latest)
+![Rust 2024](https://img.shields.io/badge/Rust-2024-dea584?style=flat-square&logo=rust&logoColor=black)
+
+- **Native runtime & interfaces:** Single-binary Rust workspace with TUI, headless CLI and Web Mission Control, plus OpenAI-compatible inference transport.
+- **Ariadne ecosystem integration:** Reuses the existing Limbo/Strata inference services, MazeMaker memory service, desktop daemon and MCP servers; no separate Python or Node runtime is required.
+- **Execution, memory & operations:** Tool execution fabric with capability checks and durable journaling, external MazeMaker recall, cron, gateway, learning and developer tooling. Upstream parity is tracked explicitly against the original C++ implementation; compatibility-sensitive behavior is being verified rather than assumed.
+
+**Relationship to the original:** [ITERFORM/Ariadne](https://github.com/ITERFORM/Ariadne) remains the upstream C++20 implementation. This repository is the Rust rewrite, intended to preserve the ecosystem's externally visible contracts while providing a native Rust host application. See its [parity matrix](https://github.com/mwbreur/ariadne-rust-rewrite/blob/main/docs/PARITY_MATRIX.md) for current status and known gaps.
+
 ---
 
 ## 🚀 Personal Projects
@@ -176,7 +190,7 @@ Come up with something, start, test, test again, edit/change, and make it as I w
 |---|---|---|
 | [**Realtime Atlas**](https://github.com/mwbreur/realtime-atlas) | Node.js · HTML | Live inference telemetry bridge + interactive Qwen4 weight-tensor explorer for Strata, patched Limbo, and llama.cpp-family engines (zero-dependency Node). |
 | [**basestack**](https://github.com/mwbreur/basestack) | Next.js 16 · TypeScript · SQLite | Self-hosted motorcycle dealership & workshop suite with WebAuthn passkeys, scheduling, and immutable .nl invoicing. |
-| [**ariadne-rust-rewrite**](https://github.com/mwbreur/ariadne-rust-rewrite) | Rust | Rust rewrite of the Ariadne agent harness (see ITERFORM / Ariadne above). |
+| [**ariadne-rust-rewrite**](https://github.com/mwbreur/ariadne-rust-rewrite) | Rust | Native Rust implementation — see the dedicated Ariadne section above. |
 
 ---
 
