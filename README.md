@@ -117,8 +117,6 @@ Come up with something, start, test, test again, edit/change, and make it as I w
 
 ---
 
----
-
 ## 🚀 Personal Projects
 
 ### 🎛️ NodeDeck
