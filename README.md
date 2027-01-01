@@ -12,6 +12,20 @@
 
 ---
 
+## 👋 Hi, I'm Michiel
+
+I've been using PCs since I was 9 and working in IT since I was 15. I've seen it "all" — started with DOS, all the way up to what's available now: Windows 11, Ubuntu, Garuda... and to this day I still support machines running DOS or Novell DOS.
+
+I started programming back in the Turbo Pascal 7 days, then drifted more to the hardware side. A bit of this and that: built 286s and 386s, Pentium 60, 2, 3, 4, AMD, and everything up to now. Built servers, worked in a datacenter as support, built my own Xeon and Opteron servers.
+
+Then AI came along and I wanted to take a look at that. I kind of got sick and tired of paying for online services, so I decided to run my own stuff. Took a GTX 1080, started at 13 tokens a second, and after a lot of work got it to 50–60. Same thing with my RTX 2080: started at 30, now 130 tokens a second. Thank you Qwen4, Limbo and Strata.
+
+Most of the projects below were born the same way: I use a lot of software, felt something was missing from it, and thought — hey, why not make my own, and make it do what I want? At first I just did everything at home, until someone asked me "what software is that?" I told him I wrote it. Then he asked me why not sell it? That was too much of a hassle, so I got the advice to just put it on GitHub and people will find it. And so I did.
+
+Come up with something, start, test, test again, edit/change, and make it as I want it with the features I need. And here we are.
+
+---
+
 ## 🚀 Featured Project
 
 ### ⚔️ ValkyrieSSH
