@@ -219,6 +219,12 @@
 | **C&C: Generals HTML5** | https://mwbreur.github.io/cnc-generals-html5/ |
 | **Mattermost** | https://chat.mwbreur.eu |
 
+---
+
+## 💛 Support my work
+
+Everything here is built in my spare time and free to use. If a project of mine has been useful to you and you would like to chip in towards the time and hosting behind it, you can do so via [PayPal](https://paypal.me/MichielBreur) — entirely optional, and always appreciated.
+
 <div align="center">
   <sub><i>Built &amp; self-hosted on local silicon — Systems · Networks · Local AI</i></sub>
 </div>
